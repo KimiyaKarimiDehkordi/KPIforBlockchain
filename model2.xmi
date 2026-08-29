@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<kPIforBlockchain:FeatureModel xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:kPIforBlockchain="http://www.example.org/kPIforBlockchain" xsi:schemaLocation="http://www.example.org/kPIforBlockchain kPIforBlockchain.ecore" name="Polygon Metrics" version="2.1">
+  <blockfeatures xmi:id="BLK_002" id="BLK_002" blockCount="600" description="600 blocks" orphanBlockCount="4" staleBlockCount="7" energyConsumed="5500.0">
+    <blockSize>2300</blockSize>
+    <blockSize>2200</blockSize>
+    <blockSize>2400</blockSize>
+    <blockHeight>4500</blockHeight>
+    <blockHeight>4501</blockHeight>
+    <blockHeight>4502</blockHeight>
+    <blockTimestamp>1.6970605E9</blockTimestamp>
+    <blockTimestamp>1.69706051E9</blockTimestamp>
+    <blockTimestamp>1.69706052E9</blockTimestamp>
+    <blockDifficulty>4.0</blockDifficulty>
+    <blockDifficulty>5.5</blockDifficulty>
+    <blockDifficulty>6.0</blockDifficulty>
+    <blockReward>2.3</blockReward>
+    <blockReward>2.7</blockReward>
+    <blockReward>3.0</blockReward>
+    <blockHash>0x7mn8op</blockHash>
+    <blockHash>0x9qr0st</blockHash>
+    <blockHash>0x1uv2wx</blockHash>
+    <transactionCount>70</transactionCount>
+    <transactionCount>80</transactionCount>
+    <transactionCount>75</transactionCount>
+    <nonce>7</nonce>
+    <merkleRoot>0xabc456</merkleRoot>
+    <merkleRoot>0xdef789</merkleRoot>
+    <merkleRoot>0xghi012</merkleRoot>
+  </blockfeatures>
+  <transactionsetfeatures xmi:id="TXSET_002" id="TXSET_002" totalTransactions="90000" averageFee="0.02" totalVolume="1300000" averageSize="430" description="Aggregate transactions for Polygon"/>
+  <networkfeature xmi:id="NET_002" id="NET_002" nodeCount="350" networkBandwidth="4500.0" geographicLocations="9" propagationDelay="0.27" connectionLatency="0.04" activeConnections="280" peerCount="180" packetLoss="0.006" description="Polygon network stats" cryptographyAlgorithm="SHA256" maxFaultyNodes="4" regionalNodeCount="10" verifiedConnections="110" downTime="3800.0" totalTimeObserved="75000.0" storageUsed="280"/>
+  <applicationfeature xmi:id="APP_002" id="APP_002" smartContractCalls="450" gasLimit="5500000" gasUsed="2200000" contractExecutionTime="0.11" contractCount="45" permissionedUsers="75" eventLogs="320" description="Polygon application stats"/>
+  <consensusfeature xmi:id="CNS_002" id="CNS_002" totalHash="3200.0" validatorCount="35" consensusDelay="0.85" validatorUptime="0.99" consensusType="POS" stakeAmount="75000.0" description="Polygon consensus stats" failedRounds="11" totalRounds="280" totalTime="75"/>
+  <externalfeatures xmi:id="EXT_002" id="EXT_002" description="Polygon external stats" marketCap="18.0" softwareCost="4800.0" hardwareCost="8500.0" energyPrice="48.0" storagePrice="22.0">
+    <attackCost>22000.0</attackCost>
+    <externalDataFeed>Oracle2</externalDataFeed>
+  </externalfeatures>
+  <transactionfeatures xmi:id="TX_002" id="TX_002" description="5500 transactions">
+    <transactionFee>0.013</transactionFee>
+    <transactionFee>0.019</transactionFee>
+    <transactionFee>0.026</transactionFee>
+    <transactionSize>390</transactionSize>
+    <transactionSize>440</transactionSize>
+    <transactionSize>490</transactionSize>
+    <submissionTime>1.6970606E9</submissionTime>
+    <submissionTime>1.697060601E9</submissionTime>
+    <submissionTime>1.697060602E9</submissionTime>
+    <confirmationTime>1.697060605E9</confirmationTime>
+    <confirmationTime>1.697060607E9</confirmationTime>
+    <confirmationTime>1.697060608E9</confirmationTime>
+    <inputCount>3</inputCount>
+    <inputCount>2</inputCount>
+    <inputCount>3</inputCount>
+    <outputCount>4</outputCount>
+    <outputCount>3</outputCount>
+    <outputCount>4</outputCount>
+    <lockTime>0.0</lockTime>
+    <transactionType>TRANSFER</transactionType>
+    <transactionType>CONTRACT</transactionType>
+    <transactionType>DEPLOY</transactionType>
+  </transactionfeatures>
+  <categories xsi:type="kPIforBlockchain:Throughput" xmi:id="KPI_201" id="KPI_201" name="Throughput" transactions="TX_002" transactionset="TXSET_002" description="Polygon transactions per second"/>
+  <categories xsi:type="kPIforBlockchain:Latency" xmi:id="KPI_202" id="KPI_202" name="Latency" transactions="TX_002" description="Polygon transaction confirmation time"/>
+  <categories xsi:type="kPIforBlockchain:BlockProcessingTime" xmi:id="KPI_203" id="KPI_203" name="Block Processing Time" blocks="BLK_002" description="Polygon block processing time"/>
+  <categories xsi:type="kPIforBlockchain:ConfirmationRate" xmi:id="KPI_204" id="KPI_204" name="Confirmation Rate" transactions="TX_002" blocks="BLK_002" transactionset="TXSET_002" description="Polygon confirmed transactions per period"/>
+  <categories xsi:type="kPIforBlockchain:AverageConfirmationTime" xmi:id="KPI_205" id="KPI_205" name="Average Confirmation Time" transactions="TX_002" description="Polygon average confirmation time"/>
+  <categories xsi:type="kPIforBlockchain:AttackResistance" xmi:id="KPI_207" id="KPI_207" name="Attack Resistance" consensus="CNS_002" external="EXT_002" description="Polygon resistance to attacks"/>
+  <categories xsi:type="kPIforBlockchain:TransactionCost" xmi:id="KPI_211" id="KPI_211" name="Transaction Cost" transactions="TX_002" blocks="BLK_002" consensus="CNS_002" external="EXT_002" transactionset="TXSET_002" network="NET_002" description="Polygon average transaction cost" application="APP_002"/>
+  <categories xsi:type="kPIforBlockchain:OperationalCost" xmi:id="KPI_212" id="KPI_212" name="Operational Cost" transactions="TX_002" blocks="BLK_002" consensus="CNS_002" external="EXT_002" transactionset="TXSET_002" network="NET_002" description="Polygon network operation cost" application="APP_002"/>
+  <categories xsi:type="kPIforBlockchain:EnergyEfficiency" xmi:id="KPI_213" id="KPI_213" name="Energy Efficiency" transactions="TX_002" blocks="BLK_002" consensus="CNS_002" external="EXT_002" transactionset="TXSET_002" network="NET_002" description="Polygon energy per transaction" application="APP_002"/>
+  <categories xsi:type="kPIforBlockchain:EnergyCost" id="KPI_229" name="Energy Cost" blocks="BLK_002" consensus="CNS_002" external="EXT_002" network="NET_002" description="Energy Cost" application="APP_002"/>
+  <categories xsi:type="kPIforBlockchain:StorageCost" id="KPI_233" name="Storage Cost" external="EXT_002" network="NET_002" description="Storage Cost"/>
+  <categories xsi:type="kPIforBlockchain:ConsensusFailureRate" xmi:id="KPI_214" id="KPI_214" name="Consensus Failure Rate" transactions="TX_002" blocks="BLK_002" consensus="CNS_002" external="EXT_002" transactionset="TXSET_002" network="NET_002" description="Polygon consensus failure rate" application="APP_002"/>
+  <categories xsi:type="kPIforBlockchain:CryptographicStrength" xmi:id="KPI_217" id="KPI_217" name="Cryptographic Strength" transactions="TX_002" blocks="BLK_002" consensus="CNS_002" external="EXT_002" transactionset="TXSET_002" network="NET_002" description="Polygon cryptographic strength" application="APP_002"/>
+  <categories xsi:type="kPIforBlockchain:HashRate" xmi:id="KPI_222" id="KPI_222" name="Hash Rate" transactions="TX_002" blocks="BLK_002" consensus="CNS_002" external="EXT_002" transactionset="TXSET_002" network="NET_002" description="Polygon hash rate" application="APP_002"/>
+  <categories xsi:type="kPIforBlockchain:FaultTolerance" xmi:id="KPI_223" id="KPI_223" name="Fault Tolerance" transactions="TX_002" blocks="BLK_002" consensus="CNS_002" external="EXT_002" transactionset="TXSET_002" network="NET_002" description="Polygon fault tolerance" application="APP_002"/>
+  <categories xsi:type="kPIforBlockchain:NVTRatio" xmi:id="KPI_226" id="KPI_226" name="NVT Ratio" transactions="TX_002" blocks="BLK_002" consensus="CNS_002" external="EXT_002" transactionset="TXSET_002" network="NET_002" description="Polygon NVT ratio" application="APP_002"/>
+  <categories xsi:type="kPIforBlockchain:ActiveAddressCount" xmi:id="KPI_227" id="KPI_227" name="Active Address Count" transactions="TX_002" blocks="BLK_002" consensus="CNS_002" external="EXT_002" transactionset="TXSET_002" network="NET_002" description="Polygon active address count" application="APP_002"/>
+  <categories xsi:type="kPIforBlockchain:MaintenanceCost" xmi:id="KPI_215" id="KPI_215" name="Maintenance Cost" transactions="TX_002" blocks="BLK_002" consensus="CNS_002" external="EXT_002" transactionset="TXSET_002" network="NET_002" description="Polygon maintenance costs" application="APP_002"/>
+  <categories xsi:type="kPIforBlockchain:MiningReward" xmi:id="KPI_216" id="KPI_216" name="Mining Reward" transactions="TX_002" blocks="BLK_002" consensus="CNS_002" external="EXT_002" transactionset="TXSET_002" network="NET_002" description="Polygon mining reward" application="APP_002"/>
+  <categories xsi:type="kPIforBlockchain:NetworkScalability" xmi:id="KPI_218" id="KPI_218" name="Network Scalability" transactions="TX_002" blocks="BLK_002" consensus="CNS_002" external="EXT_002" transactionset="TXSET_002" network="NET_002" description="Polygon network growth capacity" application="APP_002"/>
+  <categories xsi:type="kPIforBlockchain:NodeScalability" id="KPI_232" name="Node Scalability" transactions="TX_002" blocks="BLK_002" consensus="CNS_002" external="EXT_002" transactionset="TXSET_002" network="NET_002" description="Node Scalability" application="APP_002"/>
+  <categories xsi:type="kPIforBlockchain:TransactionProcessingCapacity" id="KPI_231" name="Transaction Processing Capacity" transactions="TX_002" blocks="BLK_002" external="EXT_002" transactionset="TXSET_002" description="Transaction Processing Capacity"/>
+  <categories xsi:type="kPIforBlockchain:OrphanBlockRate" xmi:id="KPI_219" id="KPI_219" name="Orphan Block Rate" value="1.1" transactions="TX_002" blocks="BLK_002" consensus="CNS_002" external="EXT_002" transactionset="TXSET_002" network="NET_002" description="Polygon orphan block rate" application="APP_002"/>
+  <categories xsi:type="kPIforBlockchain:StaleBlockRate" xmi:id="KPI_220" id="KPI_220" name="Stale Block Rate" value="1.6" transactions="TX_002" blocks="BLK_002" consensus="CNS_002" external="EXT_002" transactionset="TXSET_002" network="NET_002" description="Polygon stale block rate" application="APP_002"/>
+  <categories xsi:type="kPIforBlockchain:NodeDistribution" xmi:id="KPI_221" id="KPI_221" name="Node Distribution" transactions="TX_002" blocks="BLK_002" consensus="CNS_002" external="EXT_002" transactionset="TXSET_002" network="NET_002" description="Polygon spread of nodes" application="APP_002"/>
+  <categories xsi:type="kPIforBlockchain:GeographicDiversity" xmi:id="KPI_224" id="KPI_224" name="Geographic Diversity" transactions="TX_002" blocks="BLK_002" consensus="CNS_002" external="EXT_002" transactionset="TXSET_002" network="NET_002" description="Polygon regional spread" application="APP_002"/>
+  <categories xsi:type="kPIforBlockchain:PermissionLevel" xmi:id="KPI_228" id="KPI_228" name="Permission Level" transactions="TX_002" blocks="BLK_002" consensus="CNS_002" external="EXT_002" transactionset="TXSET_002" network="NET_002" description="Polygon access control level" application="APP_002"/>
+  <categories xsi:type="kPIforBlockchain:NetworkAvailability" id="KPI_232" name="Network Availability" network="NET_002" description="Network Availability"/>
+</kPIforBlockchain:FeatureModel>

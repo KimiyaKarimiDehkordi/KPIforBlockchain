@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<kPIforBlockchain:FeatureModel xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:kPIforBlockchain="http://www.example.org/kPIforBlockchain" xsi:schemaLocation="http://www.example.org/kPIforBlockchain kPIforBlockchain.ecore" name="Solana Metrics" version="2.4">
+  <blockfeatures xmi:id="BLK_003" id="BLK_003" blockCount="500" description="500 blocks" orphanBlockCount="4" staleBlockCount="7" energyConsumed="5000.0">
+    <blockSize>2500</blockSize>
+    <blockSize>2600</blockSize>
+    <blockSize>2400</blockSize>
+    <blockHeight>5000</blockHeight>
+    <blockHeight>5001</blockHeight>
+    <blockHeight>5002</blockHeight>
+    <blockTimestamp>1.697061E9</blockTimestamp>
+    <blockTimestamp>1.69706101E9</blockTimestamp>
+    <blockTimestamp>1.69706102E9</blockTimestamp>
+    <blockDifficulty>6.0</blockDifficulty>
+    <blockDifficulty>8.0</blockDifficulty>
+    <blockDifficulty>9.5</blockDifficulty>
+    <blockReward>3.0</blockReward>
+    <blockReward>3.5</blockReward>
+    <blockReward>4.0</blockReward>
+    <blockHash>0x7mn8op</blockHash>
+    <blockHash>0x9qr0st</blockHash>
+    <blockHash>0x1uv2wx</blockHash>
+    <transactionCount>100</transactionCount>
+    <transactionCount>110</transactionCount>
+    <transactionCount>95</transactionCount>
+    <nonce>7</nonce>
+    <merkleRoot>0x123abc</merkleRoot>
+    <merkleRoot>0x456def</merkleRoot>
+    <merkleRoot>0x789ghi</merkleRoot>
+  </blockfeatures>
+  <transactionsetfeatures xmi:id="TXSET_003" id="TXSET_003" totalTransactions="90000" averageFee="0.01" totalVolume="1800000" averageSize="420" description="Aggregate transactions for Solana"/>
+  <networkfeature xmi:id="NET_003" id="NET_003" nodeCount="400" networkBandwidth="5000.0" geographicLocations="9" propagationDelay="0.15" connectionLatency="0.03" activeConnections="350" peerCount="250" packetLoss="0.006" description="Solana network stats" cryptographyAlgorithm="SHA256" maxFaultyNodes="7" regionalNodeCount="18" verifiedConnections="150" downTime="2000.0" totalTimeObserved="90000.0" storageUsed="350"/>
+  <applicationfeature xmi:id="APP_003" id="APP_003" smartContractCalls="600" gasLimit="7000000" gasUsed="3000000" contractExecutionTime="0.09" contractCount="60" permissionedUsers="90" eventLogs="500" description="Solana application stats"/>
+  <consensusfeature xmi:id="CNS_003" id="CNS_003" totalHash="4000.0" validatorCount="50" consensusDelay="0.6" validatorUptime="0.99" consensusType="POS" stakeAmount="90000.0" description="Solana consensus stats" failedRounds="15" totalRounds="350" totalTime="90"/>
+  <externalfeatures xmi:id="EXT_003" id="EXT_003" description="Solana external stats" marketCap="25.0" softwareCost="6000.0" hardwareCost="10000.0" energyPrice="55.0" storagePrice="30.0">
+    <attackCost>30000.0</attackCost>
+    <externalDataFeed>Oracle3</externalDataFeed>
+  </externalfeatures>
+  <transactionfeatures xmi:id="TX_003" id="TX_003" description="7000 transactions">
+    <transactionFee>0.008</transactionFee>
+    <transactionFee>0.012</transactionFee>
+    <transactionFee>0.015</transactionFee>
+    <transactionSize>370</transactionSize>
+    <transactionSize>410</transactionSize>
+    <transactionSize>460</transactionSize>
+    <submissionTime>1.6970611E9</submissionTime>
+    <submissionTime>1.697061101E9</submissionTime>
+    <submissionTime>1.697061102E9</submissionTime>
+    <confirmationTime>1.697061105E9</confirmationTime>
+    <confirmationTime>1.697061107E9</confirmationTime>
+    <confirmationTime>1.697061108E9</confirmationTime>
+    <inputCount>3</inputCount>
+    <inputCount>4</inputCount>
+    <inputCount>3</inputCount>
+    <outputCount>4</outputCount>
+    <outputCount>5</outputCount>
+    <outputCount>4</outputCount>
+    <lockTime>0.0</lockTime>
+    <transactionType>TRANSFER</transactionType>
+    <transactionType>CONTRACT</transactionType>
+    <transactionType>DEPLOY</transactionType>
+  </transactionfeatures>
+  <categories xsi:type="kPIforBlockchain:Throughput" xmi:id="KPI_301" id="KPI_301" name="Throughput" transactions="TX_003" transactionset="TXSET_003" description="Solana transactions per second"/>
+  <categories xsi:type="kPIforBlockchain:Latency" xmi:id="KPI_302" id="KPI_302" name="Latency" transactions="TX_003" description="Solana transaction confirmation time"/>
+  <categories xsi:type="kPIforBlockchain:BlockProcessingTime" xmi:id="KPI_303" id="KPI_303" name="Block Processing Time" blocks="BLK_003" description="Solana block processing time"/>
+  <categories xsi:type="kPIforBlockchain:ConfirmationRate" xmi:id="KPI_304" id="KPI_304" name="Confirmation Rate" transactions="TX_003" blocks="BLK_003" transactionset="TXSET_003" description="Solana confirmed transactions per period"/>
+  <categories xsi:type="kPIforBlockchain:AverageConfirmationTime" xmi:id="KPI_305" id="KPI_305" name="Average Confirmation Time" transactions="TX_003" description="Solana average confirmation time"/>
+  <categories xsi:type="kPIforBlockchain:AttackResistance" xmi:id="KPI_307" id="KPI_307" name="Attack Resistance" consensus="CNS_003" external="EXT_003" description="Solana resistance to attacks"/>
+  <categories xsi:type="kPIforBlockchain:TransactionCost" xmi:id="KPI_311" id="KPI_311" name="Transaction Cost" transactions="TX_003" blocks="BLK_003" consensus="CNS_003" external="EXT_003" transactionset="TXSET_003" network="NET_003" description="Solana average transaction cost" application="APP_003"/>
+  <categories xsi:type="kPIforBlockchain:OperationalCost" xmi:id="KPI_312" id="KPI_312" name="Operational Cost" transactions="TX_003" blocks="BLK_003" consensus="CNS_003" external="EXT_003" transactionset="TXSET_003" network="NET_003" description="Solana network operation cost" application="APP_003"/>
+  <categories xsi:type="kPIforBlockchain:EnergyEfficiency" xmi:id="KPI_313" id="KPI_313" name="Energy Efficiency" transactions="TX_003" blocks="BLK_003" consensus="CNS_003" external="EXT_003" transactionset="TXSET_003" network="NET_003" description="Solana energy per transaction" application="APP_003"/>
+  <categories xsi:type="kPIforBlockchain:EnergyCost" id="KPI_329" name="Energy Cost" blocks="BLK_003" consensus="CNS_003" external="EXT_003" network="NET_003" description="Energy Cost" application="APP_003"/>
+  <categories xsi:type="kPIforBlockchain:StorageCost" id="KPI_333" name="Storage Cost" external="EXT_003" network="NET_003" description="Storage Cost"/>
+  <categories xsi:type="kPIforBlockchain:ConsensusFailureRate" xmi:id="KPI_314" id="KPI_314" name="Consensus Failure Rate" transactions="TX_003" blocks="BLK_003" consensus="CNS_003" external="EXT_003" transactionset="TXSET_003" network="NET_003" description="Solana consensus failure rate" application="APP_003"/>
+  <categories xsi:type="kPIforBlockchain:CryptographicStrength" xmi:id="KPI_317" id="KPI_317" name="Cryptographic Strength" transactions="TX_003" blocks="BLK_003" consensus="CNS_003" external="EXT_003" transactionset="TXSET_003" network="NET_003" description="Solana cryptographic strength" application="APP_003"/>
+  <categories xsi:type="kPIforBlockchain:HashRate" xmi:id="KPI_322" id="KPI_322" name="Hash Rate" transactions="TX_003" blocks="BLK_003" consensus="CNS_003" external="EXT_003" transactionset="TXSET_003" network="NET_003" description="Solana hash rate" application="APP_003"/>
+  <categories xsi:type="kPIforBlockchain:FaultTolerance" xmi:id="KPI_323" id="KPI_323" name="Fault Tolerance" transactions="TX_003" blocks="BLK_003" consensus="CNS_003" external="EXT_003" transactionset="TXSET_003" network="NET_003" description="Solana fault tolerance" application="APP_003"/>
+  <categories xsi:type="kPIforBlockchain:NVTRatio" xmi:id="KPI_326" id="KPI_326" name="NVT Ratio" transactions="TX_003" blocks="BLK_003" consensus="CNS_003" external="EXT_003" transactionset="TXSET_003" network="NET_003" description="Solana NVT ratio" application="APP_003"/>
+  <categories xsi:type="kPIforBlockchain:ActiveAddressCount" xmi:id="KPI_327" id="KPI_327" name="Active Address Count" transactions="TX_003" blocks="BLK_003" consensus="CNS_003" external="EXT_003" transactionset="TXSET_003" network="NET_003" description="Solana active address count" application="APP_003"/>
+  <categories xsi:type="kPIforBlockchain:MaintenanceCost" xmi:id="KPI_315" id="KPI_315" name="Maintenance Cost" transactions="TX_003" blocks="BLK_003" consensus="CNS_003" external="EXT_003" transactionset="TXSET_003" network="NET_003" description="Solana maintenance costs" application="APP_003"/>
+  <categories xsi:type="kPIforBlockchain:MiningReward" xmi:id="KPI_316" id="KPI_316" name="Mining Reward" transactions="TX_003" blocks="BLK_003" consensus="CNS_003" external="EXT_003" transactionset="TXSET_003" network="NET_003" description="Solana mining reward" application="APP_003"/>
+  <categories xsi:type="kPIforBlockchain:NetworkScalability" xmi:id="KPI_318" id="KPI_318" name="Network Scalability" transactions="TX_003" blocks="BLK_003" consensus="CNS_003" external="EXT_003" transactionset="TXSET_003" network="NET_003" description="Solana network growth capacity" application="APP_003"/>
+  <categories xsi:type="kPIforBlockchain:NodeScalability" id="KPI_332" name="Node Scalability" transactions="TX_003" blocks="BLK_003" consensus="CNS_003" external="EXT_003" transactionset="TXSET_003" network="NET_003" description="Node Scalability" application="APP_003"/>
+  <categories xsi:type="kPIforBlockchain:TransactionProcessingCapacity" id="KPI_331" name="Transaction Processing Capacity" transactions="TX_003" blocks="BLK_003" external="EXT_003" transactionset="TXSET_003" description="Transaction Processing Capacity"/>
+  <categories xsi:type="kPIforBlockchain:OrphanBlockRate" xmi:id="KPI_319" id="KPI_319" name="Orphan Block Rate" value="0.9" transactions="TX_003" blocks="BLK_003" consensus="CNS_003" external="EXT_003" transactionset="TXSET_003" network="NET_003" description="Solana orphan block rate" application="APP_003"/>
+  <categories xsi:type="kPIforBlockchain:StaleBlockRate" xmi:id="KPI_320" id="KPI_320" name="Stale Block Rate" value="1.3" transactions="TX_003" blocks="BLK_003" consensus="CNS_003" external="EXT_003" transactionset="TXSET_003" network="NET_003" description="Solana stale block rate" application="APP_003"/>
+  <categories xsi:type="kPIforBlockchain:NodeDistribution" xmi:id="KPI_321" id="KPI_321" name="Node Distribution" transactions="TX_003" blocks="BLK_003" consensus="CNS_003" external="EXT_003" transactionset="TXSET_003" network="NET_003" description="Solana spread of nodes" application="APP_003"/>
+  <categories xsi:type="kPIforBlockchain:GeographicDiversity" xmi:id="KPI_324" id="KPI_324" name="Geographic Diversity" transactions="TX_003" blocks="BLK_003" consensus="CNS_003" external="EXT_003" transactionset="TXSET_003" network="NET_003" description="Solana regional spread" application="APP_003"/>
+  <categories xsi:type="kPIforBlockchain:PermissionLevel" xmi:id="KPI_328" id="KPI_328" name="Permission Level" transactions="TX_003" blocks="BLK_003" consensus="CNS_003" external="EXT_003" transactionset="TXSET_003" network="NET_003" description="Solana access control level" application="APP_003"/>
+  <categories xsi:type="kPIforBlockchain:NetworkAvailability" id="KPI_332" name="Network Availability" network="NET_003" description="Network Availability"/>
+</kPIforBlockchain:FeatureModel>

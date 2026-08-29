@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<kPIforBlockchain:FeatureModel xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:kPIforBlockchain="http://www.example.org/kPIforBlockchain" xsi:schemaLocation="http://www.example.org/kPIforBlockchain kPIforBlockchain.ecore" name="Polkadot Metrics" version="2.6">
+  <blockfeatures xmi:id="BLK_004" id="BLK_004" blockCount="700" description="700 blocks" orphanBlockCount="4" staleBlockCount="6" energyConsumed="5000.0">
+    <blockSize>2300</blockSize>
+    <blockSize>2200</blockSize>
+    <blockSize>2400</blockSize>
+    <blockHeight>7000</blockHeight>
+    <blockHeight>7001</blockHeight>
+    <blockHeight>7002</blockHeight>
+    <blockTimestamp>1.69709E9</blockTimestamp>
+    <blockTimestamp>1.69709001E9</blockTimestamp>
+    <blockTimestamp>1.69709002E9</blockTimestamp>
+    <blockDifficulty>6.0</blockDifficulty>
+    <blockDifficulty>7.0</blockDifficulty>
+    <blockDifficulty>8.0</blockDifficulty>
+    <blockReward>2.0</blockReward>
+    <blockReward>2.0</blockReward>
+    <blockReward>2.0</blockReward>
+    <blockHash>0xijk123</blockHash>
+    <blockHash>0xlmn456</blockHash>
+    <blockHash>0xopq789</blockHash>
+    <transactionCount>90</transactionCount>
+    <transactionCount>85</transactionCount>
+    <transactionCount>95</transactionCount>
+    <nonce>7</nonce>
+    <merkleRoot>0xabc901</merkleRoot>
+    <merkleRoot>0xdef234</merkleRoot>
+    <merkleRoot>0xghi567</merkleRoot>
+  </blockfeatures>
+  <transactionsetfeatures xmi:id="TXSET_004" id="TXSET_004" totalTransactions="70000" averageFee="0.04" totalVolume="1200000" averageSize="420" description="Aggregate transactions for Polkadot"/>
+  <networkfeature xmi:id="NET_004" id="NET_004" nodeCount="320" networkBandwidth="4200.0" geographicLocations="9" propagationDelay="0.25" connectionLatency="0.06" activeConnections="270" peerCount="170" packetLoss="0.015" description="Polkadot network stats" cryptographyAlgorithm="OTHER" maxFaultyNodes="6" regionalNodeCount="12" verifiedConnections="110" downTime="3500.0" totalTimeObserved="70000.0" storageUsed="270"/>
+  <applicationfeature xmi:id="APP_004" id="APP_004" smartContractCalls="450" gasLimit="5500000" gasUsed="2200000" contractExecutionTime="0.11" contractCount="45" permissionedUsers="70" eventLogs="350" description="Polkadot application stats"/>
+  <consensusfeature xmi:id="CNS_004" id="CNS_004" totalHash="3200.0" validatorCount="35" consensusDelay="0.9" validatorUptime="0.98" consensusType="POS" stakeAmount="70000.0" description="Polkadot consensus stats" failedRounds="11" totalRounds="270" totalTime="70"/>
+  <externalfeatures xmi:id="EXT_004" id="EXT_004" description="Polkadot external stats" marketCap="18.0" softwareCost="4500.0" hardwareCost="8000.0" energyPrice="45.0" storagePrice="22.0">
+    <attackCost>22000.0</attackCost>
+    <externalDataFeed>Oracle4</externalDataFeed>
+  </externalfeatures>
+  <transactionfeatures xmi:id="TX_004" id="TX_004" description="5500 transactions">
+    <transactionFee>0.012</transactionFee>
+    <transactionFee>0.018</transactionFee>
+    <transactionFee>0.025</transactionFee>
+    <transactionSize>380</transactionSize>
+    <transactionSize>420</transactionSize>
+    <transactionSize>460</transactionSize>
+    <submissionTime>1.6970901E9</submissionTime>
+    <submissionTime>1.697090101E9</submissionTime>
+    <submissionTime>1.697090102E9</submissionTime>
+    <confirmationTime>1.697090105E9</confirmationTime>
+    <confirmationTime>1.697090107E9</confirmationTime>
+    <confirmationTime>1.697090108E9</confirmationTime>
+    <inputCount>3</inputCount>
+    <inputCount>4</inputCount>
+    <inputCount>5</inputCount>
+    <outputCount>2</outputCount>
+    <outputCount>3</outputCount>
+    <outputCount>4</outputCount>
+    <lockTime>0.0</lockTime>
+    <transactionType>TRANSFER</transactionType>
+    <transactionType>CONTRACT</transactionType>
+    <transactionType>DEPLOY</transactionType>
+  </transactionfeatures>
+  <categories xsi:type="kPIforBlockchain:Throughput" xmi:id="KPI_401" id="KPI_401" name="Throughput" transactions="TX_004" blocks="BLK_004" transactionset="TXSET_004" description="Polkadot transactions per second"/>
+  <categories xsi:type="kPIforBlockchain:Latency" xmi:id="KPI_402" id="KPI_402" name="Latency" transactions="TX_004" blocks="BLK_004" transactionset="TXSET_004" description="Polkadot transaction confirmation time"/>
+  <categories xsi:type="kPIforBlockchain:BlockProcessingTime" xmi:id="KPI_403" id="KPI_403" name="Block Processing Time" transactions="TX_004" blocks="BLK_004" transactionset="TXSET_004" description="Polkadot block processing time"/>
+  <categories xsi:type="kPIforBlockchain:ConfirmationRate" xmi:id="KPI_404" id="KPI_404" name="Confirmation Rate" transactions="TX_004" blocks="BLK_004" transactionset="TXSET_004" description="Polkadot confirmed transactions per period"/>
+  <categories xsi:type="kPIforBlockchain:AverageConfirmationTime" xmi:id="KPI_405" id="KPI_405" name="Average Confirmation Time" transactions="TX_004" blocks="BLK_004" transactionset="TXSET_004" description="Polkadot average confirmation time"/>
+  <categories xsi:type="kPIforBlockchain:AttackResistance" xmi:id="KPI_407" id="KPI_407" name="Attack Resistance" blocks="BLK_004" consensus="CNS_004" external="EXT_004" network="NET_004" description="Polkadot resistance to attacks" application="APP_004"/>
+  <categories xsi:type="kPIforBlockchain:TransactionCost" xmi:id="KPI_411" id="KPI_411" name="Transaction Cost" transactions="TX_004" blocks="BLK_004" consensus="CNS_004" external="EXT_004" transactionset="TXSET_004" network="NET_004" description="Polkadot average transaction cost" application="APP_004"/>
+  <categories xsi:type="kPIforBlockchain:OperationalCost" xmi:id="KPI_412" id="KPI_412" name="Operational Cost" transactions="TX_004" blocks="BLK_004" consensus="CNS_004" external="EXT_004" transactionset="TXSET_004" network="NET_004" description="Polkadot network operation cost" application="APP_004"/>
+  <categories xsi:type="kPIforBlockchain:EnergyEfficiency" xmi:id="KPI_413" id="KPI_413" name="Energy Efficiency" transactions="TX_004" blocks="BLK_004" consensus="CNS_004" external="EXT_004" transactionset="TXSET_004" network="NET_004" description="Polkadot energy per transaction" application="APP_004"/>
+  <categories xsi:type="kPIforBlockchain:EnergyCost" id="KPI_429" name="Energy Cost" transactions="TX_004" blocks="BLK_004" external="EXT_004" transactionset="TXSET_004" network="NET_004" description="Energy Cost" application="APP_004"/>
+  <categories xsi:type="kPIforBlockchain:StorageCost" id="KPI_433" name="Storage Cost" transactions="TX_004" blocks="BLK_004" consensus="CNS_004" external="EXT_004" transactionset="TXSET_004" network="NET_004" description="Storage Cost" application="APP_004"/>
+  <categories xsi:type="kPIforBlockchain:ConsensusFailureRate" xmi:id="KPI_414" id="KPI_414" name="Consensus Failure Rate" transactions="TX_004" blocks="BLK_004" consensus="CNS_004" external="EXT_004" transactionset="TXSET_004" network="NET_004" description="Polkadot consensus failure rate"/>
+  <categories xsi:type="kPIforBlockchain:CryptographicStrength" xmi:id="KPI_417" id="KPI_417" name="Cryptographic Strength" transactions="TX_004" blocks="BLK_004" consensus="CNS_004" external="EXT_004" transactionset="TXSET_004" network="NET_004" description="Polkadot cryptographic strength"/>
+  <categories xsi:type="kPIforBlockchain:HashRate" xmi:id="KPI_422" id="KPI_422" name="Hash Rate" transactions="TX_004" blocks="BLK_004" consensus="CNS_004" transactionset="TXSET_004" network="NET_004" description="Polkadot hash rate"/>
+  <categories xsi:type="kPIforBlockchain:FaultTolerance" xmi:id="KPI_423" id="KPI_423" name="Fault Tolerance" blocks="BLK_004" consensus="CNS_004" external="EXT_004" network="NET_004" description="Polkadot fault tolerance"/>
+  <categories xsi:type="kPIforBlockchain:NVTRatio" xmi:id="KPI_426" id="KPI_426" name="NVT Ratio" transactions="TX_004" blocks="BLK_004" consensus="CNS_004" external="EXT_004" transactionset="TXSET_004" network="NET_004" description="Polkadot NVT ratio"/>
+  <categories xsi:type="kPIforBlockchain:ActiveAddressCount" xmi:id="KPI_427" id="KPI_427" name="Active Address Count" consensus="CNS_004" external="EXT_004" network="NET_004" description="Polkadot active address count"/>
+  <categories xsi:type="kPIforBlockchain:MaintenanceCost" xmi:id="KPI_415" id="KPI_415" name="Maintenance Cost" blocks="BLK_004" external="EXT_004" network="NET_004" description="Polkadot maintenance costs"/>
+  <categories xsi:type="kPIforBlockchain:MiningReward" xmi:id="KPI_416" id="KPI_416" name="Mining Reward" blocks="BLK_004" consensus="CNS_004" external="EXT_004" network="NET_004" description="Polkadot mining reward"/>
+  <categories xsi:type="kPIforBlockchain:NetworkScalability" xmi:id="KPI_418" id="KPI_418" name="Network Scalability" transactions="TX_004" blocks="BLK_004" consensus="CNS_004" external="EXT_004" transactionset="TXSET_004" network="NET_004" description="Polkadot network growth capacity" application="APP_004"/>
+  <categories xsi:type="kPIforBlockchain:NodeScalability" id="KPI_432" name="Node Scalability" transactions="TX_004" blocks="BLK_004" consensus="CNS_004" external="EXT_004" transactionset="TXSET_004" network="NET_004" description="Node Scalability"/>
+  <categories xsi:type="kPIforBlockchain:OrphanBlockRate" xmi:id="KPI_419" id="KPI_419" name="Orphan Block Rate" value="0.9" transactions="TX_004" blocks="BLK_004" transactionset="TXSET_004" network="NET_004" description="Polkadot orphan block rate"/>
+  <categories xsi:type="kPIforBlockchain:TransactionProcessingCapacity" id="KPI_420" name="Transaction Processing Capacity" transactions="TX_004" blocks="BLK_004" consensus="CNS_004" external="EXT_004" transactionset="TXSET_004" network="NET_004" description="Transaction Processing Capacity"/>
+  <categories xsi:type="kPIforBlockchain:NodeDistribution" id="KPI_421" name="Node Distibution" transactions="TX_004" blocks="BLK_004" consensus="CNS_004" external="EXT_004" transactionset="TXSET_004" network="NET_004" description="Node Distibution" application="APP_004"/>
+  <categories xsi:type="kPIforBlockchain:GeographicDiversity" id="KPI_422" name="Geographic Diversity" transactions="TX_004" blocks="BLK_004" consensus="CNS_004" external="EXT_004" transactionset="TXSET_004" network="NET_004" description="Geographic Diversity"/>
+  <categories xsi:type="kPIforBlockchain:StaleBlockRate" id="KPI_423" name="Stale Block Rate" transactions="TX_004" blocks="BLK_004" consensus="CNS_004" external="EXT_004" transactionset="TXSET_004" network="NET_004" description="Stale Block Rate" application="APP_004"/>
+  <categories xsi:type="kPIforBlockchain:PermissionLevel" id="KPI_424" name="Permission Level" transactions="TX_004" blocks="BLK_004" consensus="CNS_004" external="EXT_004" transactionset="TXSET_004" network="NET_004" description="Permission Level" application="APP_004"/>
+  <categories xsi:type="kPIforBlockchain:NetworkAvailability" id="KPI_425" name="Network Availability" transactions="TX_004" blocks="BLK_004" consensus="CNS_004" external="EXT_004" transactionset="TXSET_004" network="NET_004" description="Network Availability" application="APP_004"/>
+</kPIforBlockchain:FeatureModel>

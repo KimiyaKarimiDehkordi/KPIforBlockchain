@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<kPIforBlockchain:FeatureModel xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:kPIforBlockchain="http://www.example.org/kPIforBlockchain" xsi:schemaLocation="http://www.example.org/kPIforBlockchain kPIforBlockchain.ecore" name="Bitcoin Metrics" version="2.3">
+  <blockfeatures xmi:id="BLK_001" id="BLK_001" blockCount="1000" description="1000 blocks" orphanBlockCount="5" staleBlockCount="8" energyConsumed="150000.0">
+    <blockSize>3000</blockSize>
+    <blockSize>3100</blockSize>
+    <blockSize>2900</blockSize>
+    <blockHeight>860000</blockHeight>
+    <blockHeight>860001</blockHeight>
+    <blockHeight>860002</blockHeight>
+    <blockTimestamp>1.722817E9</blockTimestamp>
+    <blockTimestamp>1.72281701E9</blockTimestamp>
+    <blockTimestamp>1.72281702E9</blockTimestamp>
+    <blockDifficulty>55.0</blockDifficulty>
+    <blockDifficulty>56.0</blockDifficulty>
+    <blockDifficulty>54.5</blockDifficulty>
+    <blockReward>3.125</blockReward>
+    <blockReward>3.125</blockReward>
+    <blockReward>3.125</blockReward>
+    <blockHash>0x1a2b3c</blockHash>
+    <blockHash>0x4d5e6f</blockHash>
+    <blockHash>0x7g8h9i</blockHash>
+    <transactionCount>250</transactionCount>
+    <transactionCount>230</transactionCount>
+    <transactionCount>270</transactionCount>
+    <nonce>20</nonce>
+    <merkleRoot>0xabc123</merkleRoot>
+    <merkleRoot>0xdef456</merkleRoot>
+    <merkleRoot>0xghi789</merkleRoot>
+  </blockfeatures>
+  <transactionsetfeatures xmi:id="TXSET_001" id="TXSET_001" totalTransactions="600000" averageFee="2.0E-4" totalVolume="12000000" averageSize="550" description="Aggregate transactions for Bitcoin"/>
+  <networkfeature xmi:id="NET_001" id="NET_001" nodeCount="12000" networkBandwidth="12000.0" geographicLocations="20" propagationDelay="0.25" connectionLatency="0.04" activeConnections="10000" peerCount="9000" packetLoss="0.007" description="Bitcoin network stats" cryptographyAlgorithm="SHA256" maxFaultyNodes="120" regionalNodeCount="60" verifiedConnections="6000" downTime="2500.0" totalTimeObserved="250000.0" storageUsed="600"/>
+  <applicationfeature xmi:id="APP_001" id="APP_001" description="Bitcoin application stats"/>
+  <consensusfeature xmi:id="CNS_001" id="CNS_001" totalHash="120000.0" consensusDelay="600.0" validatorUptime="0.96" description="Bitcoin consensus stats" failedRounds="40" totalRounds="1200" totalTime="600"/>
+  <externalfeatures xmi:id="EXT_001" id="EXT_001" description="Bitcoin external stats" marketCap="1000000.0" softwareCost="10000.0" hardwareCost="20000.0" energyPrice="80.0" storagePrice="50.0">
+    <attackCost>60000.0</attackCost>
+    <externalDataFeed>Oracle1</externalDataFeed>
+  </externalfeatures>
+  <transactionfeatures xmi:id="TX_001" id="TX_001" description="12000 transactions">
+    <transactionFee>1.5E-4</transactionFee>
+    <transactionFee>2.0E-4</transactionFee>
+    <transactionFee>2.5E-4</transactionFee>
+    <transactionSize>500</transactionSize>
+    <transactionSize>520</transactionSize>
+    <transactionSize>540</transactionSize>
+    <submissionTime>1.7228171E9</submissionTime>
+    <submissionTime>1.722817101E9</submissionTime>
+    <submissionTime>1.722817102E9</submissionTime>
+    <confirmationTime>1.722817105E9</confirmationTime>
+    <confirmationTime>1.722817107E9</confirmationTime>
+    <confirmationTime>1.722817108E9</confirmationTime>
+    <inputCount>2</inputCount>
+    <inputCount>3</inputCount>
+    <inputCount>2</inputCount>
+    <outputCount>3</outputCount>
+    <outputCount>4</outputCount>
+    <outputCount>3</outputCount>
+    <lockTime>0.0</lockTime>
+    <transactionType>TRANSFER</transactionType>
+    <transactionType>TRANSFER</transactionType>
+    <transactionType>TRANSFER</transactionType>
+  </transactionfeatures>
+  <categories xsi:type="kPIforBlockchain:Throughput" xmi:id="KPI_101" id="KPI_101" name="Throughput" transactions="TX_001" transactionset="TXSET_001" description="Bitcoin transactions per second"/>
+  <categories xsi:type="kPIforBlockchain:Latency" xmi:id="KPI_102" id="KPI_102" name="Latency" transactions="TX_001" description="Bitcoin transaction confirmation time"/>
+  <categories xsi:type="kPIforBlockchain:BlockProcessingTime" xmi:id="KPI_103" id="KPI_103" name="Block Processing Time" blocks="BLK_001" description="Bitcoin block processing time"/>
+  <categories xsi:type="kPIforBlockchain:ConfirmationRate" xmi:id="KPI_104" id="KPI_104" name="Confirmation Rate" transactions="TX_001" blocks="BLK_001" transactionset="TXSET_001" description="Bitcoin confirmed transactions per period"/>
+  <categories xsi:type="kPIforBlockchain:AverageConfirmationTime" xmi:id="KPI_105" id="KPI_105" name="Average Confirmation Time" transactions="TX_001" description="Bitcoin average confirmation time"/>
+  <categories xsi:type="kPIforBlockchain:AttackResistance" xmi:id="KPI_107" id="KPI_107" name="Attack Resistance" consensus="CNS_001" external="EXT_001" description="Bitcoin resistance to attacks"/>
+  <categories xsi:type="kPIforBlockchain:TransactionCost" xmi:id="KPI_111" id="KPI_111" name="Transaction Cost" transactions="TX_001" blocks="BLK_001" consensus="CNS_001" external="EXT_001" transactionset="TXSET_001" network="NET_001" description="Bitcoin average transaction cost" application="APP_001"/>
+  <categories xsi:type="kPIforBlockchain:OperationalCost" xmi:id="KPI_112" id="KPI_112" name="Operational Cost" transactions="TX_001" blocks="BLK_001" consensus="CNS_001" external="EXT_001" transactionset="TXSET_001" network="NET_001" description="Bitcoin network operation cost" application="APP_001"/>
+  <categories xsi:type="kPIforBlockchain:EnergyEfficiency" xmi:id="KPI_113" id="KPI_113" name="Energy Efficiency" transactions="TX_001" blocks="BLK_001" consensus="CNS_001" external="EXT_001" transactionset="TXSET_001" network="NET_001" description="Bitcoin energy per transaction" application="APP_001"/>
+  <categories xsi:type="kPIforBlockchain:EnergyCost" id="KPI_129" name="Energy Cost" blocks="BLK_001" consensus="CNS_001" external="EXT_001" network="NET_001" description="Energy Cost" application="APP_001"/>
+  <categories xsi:type="kPIforBlockchain:StorageCost" id="KPI_133" name="Storage Cost" external="EXT_001" network="NET_001" description="Storage Cost"/>
+  <categories xsi:type="kPIforBlockchain:ConsensusFailureRate" xmi:id="KPI_114" id="KPI_114" name="Consensus Failure Rate" transactions="TX_001" blocks="BLK_001" consensus="CNS_001" external="EXT_001" transactionset="TXSET_001" network="NET_001" description="Bitcoin consensus failure rate" application="APP_001"/>
+  <categories xsi:type="kPIforBlockchain:CryptographicStrength" xmi:id="KPI_117" id="KPI_117" name="Cryptographic Strength" transactions="TX_001" blocks="BLK_001" consensus="CNS_001" external="EXT_001" transactionset="TXSET_001" network="NET_001" description="Bitcoin cryptographic strength" application="APP_001"/>
+  <categories xsi:type="kPIforBlockchain:HashRate" xmi:id="KPI_122" id="KPI_122" name="Hash Rate" transactions="TX_001" blocks="BLK_001" consensus="CNS_001" external="EXT_001" transactionset="TXSET_001" network="NET_001" description="Bitcoin hash rate" application="APP_001"/>
+  <categories xsi:type="kPIforBlockchain:FaultTolerance" xmi:id="KPI_123" id="KPI_123" name="Fault Tolerance" transactions="TX_001" blocks="BLK_001" consensus="CNS_001" external="EXT_001" transactionset="TXSET_001" network="NET_001" description="Bitcoin fault tolerance" application="APP_001"/>
+  <categories xsi:type="kPIforBlockchain:NVTRatio" xmi:id="KPI_126" id="KPI_126" name="NVT Ratio" transactions="TX_001" blocks="BLK_001" consensus="CNS_001" external="EXT_001" transactionset="TXSET_001" network="NET_001" description="Bitcoin NVT ratio" application="APP_001"/>
+  <categories xsi:type="kPIforBlockchain:ActiveAddressCount" xmi:id="KPI_127" id="KPI_127" name="Active Address Count" transactions="TX_001" blocks="BLK_001" consensus="CNS_001" external="EXT_001" transactionset="TXSET_001" network="NET_001" description="Bitcoin active address count" application="APP_001"/>
+  <categories xsi:type="kPIforBlockchain:MaintenanceCost" xmi:id="KPI_115" id="KPI_115" name="Maintenance Cost" transactions="TX_001" blocks="BLK_001" consensus="CNS_001" external="EXT_001" transactionset="TXSET_001" network="NET_001" description="Bitcoin maintenance costs" application="APP_001"/>
+  <categories xsi:type="kPIforBlockchain:MiningReward" xmi:id="KPI_116" id="KPI_116" name="Mining Reward" transactions="TX_001" blocks="BLK_001" consensus="CNS_001" external="EXT_001" transactionset="TXSET_001" network="NET_001" description="Bitcoin mining reward" application="APP_001"/>
+  <categories xsi:type="kPIforBlockchain:NetworkScalability" xmi:id="KPI_118" id="KPI_118" name="Network Scalability" transactions="TX_001" blocks="BLK_001" consensus="CNS_001" external="EXT_001" transactionset="TXSET_001" network="NET_001" description="Bitcoin network growth capacity" application="APP_001"/>
+  <categories xsi:type="kPIforBlockchain:NodeScalability" id="KPI_132" name="Node Scalability" transactions="TX_001" blocks="BLK_001" consensus="CNS_001" external="EXT_001" transactionset="TXSET_001" network="NET_001" description="Node Scalability" application="APP_001"/>
+  <categories xsi:type="kPIforBlockchain:TransactionProcessingCapacity" id="KPI_131" name="Transaction Processing Capacity" transactions="TX_001" blocks="BLK_001" external="EXT_001" transactionset="TXSET_001" description="Transaction Processing Capacity"/>
+  <categories xsi:type="kPIforBlockchain:OrphanBlockRate" xmi:id="KPI_119" id="KPI_119" name="Orphan Block Rate" value="0.5" transactions="TX_001" blocks="BLK_001" consensus="CNS_001" external="EXT_001" transactionset="TXSET_001" network="NET_001" description="Bitcoin orphan block rate" application="APP_001"/>
+  <categories xsi:type="kPIforBlockchain:StaleBlockRate" xmi:id="KPI_120" id="KPI_120" name="Stale Block Rate" value="1.2" transactions="TX_001" blocks="BLK_001" consensus="CNS_001" external="EXT_001" transactionset="TXSET_001" network="NET_001" description="Bitcoin stale block rate" application="APP_001"/>
+  <categories xsi:type="kPIforBlockchain:NodeDistribution" xmi:id="KPI_121" id="KPI_121" name="Node Distribution" transactions="TX_001" blocks="BLK_001" consensus="CNS_001" external="EXT_001" transactionset="TXSET_001" network="NET_001" description="Bitcoin spread of nodes" application="APP_001"/>
+  <categories xsi:type="kPIforBlockchain:GeographicDiversity" xmi:id="KPI_124" id="KPI_124" name="Geographic Diversity" transactions="TX_001" blocks="BLK_001" consensus="CNS_001" external="EXT_001" transactionset="TXSET_001" network="NET_001" description="Bitcoin regional spread" application="APP_001"/>
+  <categories xsi:type="kPIforBlockchain:PermissionLevel" xmi:id="KPI_128" id="KPI_128" name="Permission Level" transactions="TX_001" blocks="BLK_001" consensus="CNS_001" external="EXT_001" transactionset="TXSET_001" network="NET_001" description="Bitcoin access control level" application="APP_001"/>
+  <categories xsi:type="kPIforBlockchain:NetworkAvailability" id="KPI_132" name="Network Availability" network="NET_001" description="Network Availability"/>
+</kPIforBlockchain:FeatureModel>

@@ -1,0 +1,428 @@
+
+//Call Operations--------Call Operations--------Call Operations--------Call Operations--------Call Operations
+//-------------------------Performance---------------------------
+var tp = KPIforBlockchain!Throughput.allInstances.first();
+tp.computeThroughput();
+var l = KPIforBlockchain!Latency.allInstances.first();
+l.computeLatency();
+var bt = KPIforBlockchain!BlockProcessingTime.allInstances.first();
+bt.computeBlockProcessingTime();
+var cr = KPIforBlockchain!ConfirmationRate.allInstances.first();
+cr.computeConfirmationRate();
+var acr = KPIforBlockchain!AverageConfirmationTime.allInstances.first();
+acr.computeAverageConfirmationTime();
+//---------------------------Cost---------------------------
+var mcost = KPIforBlockchain!MaintenanceCost.allInstances.first();
+mcost.computeMaintenanceCost();
+var eeff = KPIforBlockchain!EnergyEfficiency.allInstances.first();
+eeff.computeEnergyEfficiency();
+var ecost = KPIforBlockchain!EnergyCost.allInstances.first();
+ecost.computeEnergyCost();
+var tcost = KPIforBlockchain!TransactionCost.allInstances.first();
+tcost.computeTransactionCost();
+var ocost = KPIforBlockchain!OperationalCost.allInstances.first();
+ocost.computeOperationalCost();
+var mrew = KPIforBlockchain!MiningReward.allInstances.first();
+mrew.computeMiningReward();
+var scost = KPIforBlockchain!StorageCost.allInstances.first();
+scost.computeStorageCost();
+//---------------------------Scalability---------------------------
+var netscl = KPIforBlockchain!NetworkScalability.allInstances.first();
+netscl.computeNetworkScalability();
+var nodescl = KPIforBlockchain!NodeScalability.allInstances.first();
+nodescl.computeNodeScalability();
+var trprcap = KPIforBlockchain!TransactionProcessingCapacity.allInstances.first();
+trprcap.computeTransactionProcessingCapacity();
+//---------------------------Decentralization---------------------------
+var ndis = KPIforBlockchain!NodeDistribution.allInstances.first();
+ndis.computeNodeDistribution();
+var geodiv = KPIforBlockchain!GeographicDiversity.allInstances.first();
+geodiv.computeGeographicDiversity();
+//---------------------------Security---------------------------
+var resatt = KPIforBlockchain!AttackResistance.allInstances.first();
+resatt.computeAttackResistance();
+var orphr = KPIforBlockchain!OrphanBlockRate.allInstances.first();
+orphr.computeOrphanBlockRate();
+var staler = KPIforBlockchain!StaleBlockRate.allInstances.first();
+staler.computeStaleBlockRate();
+var confailr = KPIforBlockchain!ConsensusFailureRate.allInstances.first();
+confailr.computeConsensusFailureRate();
+var crypt = KPIforBlockchain!CryptographicStrength.allInstances.first();
+crypt.computeCryptographicStrength();
+var hrate = KPIforBlockchain!HashRate.allInstances.first();
+hrate.computeHashRate();
+var ftol = KPIforBlockchain!FaultTolerance.allInstances.first();
+ftol.computeFaultTolerance();
+//---------------------------Other---------------------------
+var nvt = KPIforBlockchain!NVTRatio.allInstances.first();
+nvt.computeNVTRatio();
+var actaddr = KPIforBlockchain!ActiveAddressCount.allInstances.first();
+actaddr.computeActiveAddressCount();
+var perlvl = KPIforBlockchain!PermissionLevel.allInstances.first();
+perlvl.computePermissionLevel();
+var netav = KPIforBlockchain!NetworkAvailability.allInstances.first();
+netav.computeNetworkAvailability();
+
+//Operations--------Operations--------Operations--------Operations--------Operations--------Operations--------Operations
+//-------------------------Performance---------------------------
+operation Throughput computeThroughput() : Real {
+	var min_time = KPIforBlockchain!TransactionFeature.allInstances.first.submissionTime.min();
+	var max_time = KPIforBlockchain!TransactionFeature.allInstances.first.submissionTime.max();
+	var total_time = max_time-min_time;
+	var result = 0.0;
+    if (total_time > 0) {
+        result = self.transactionset.totalTransactions / total_time;
+    }
+    "Throughput is:".print();
+    result.println();
+}
+operation Latency computeLatency() : Real {
+	var confirm_Time = KPIforBlockchain!TransactionFeature.allInstances.first.confirmationTime;
+    var submit_Time = KPIforBlockchain!TransactionFeature.allInstances.first.submissionTime;
+    var total_time = confirm_Time-submit_Time;
+    var sum = total_time.sum();
+	var average = 0.0;
+	var count = total_time.size();
+	if (sum >= 0 and count > 0) {
+    	average = sum  / count;
+	}
+    "Latency is:".print();
+    average.println();
+}
+operation BlockProcessingTime computeBlockProcessingTime() : Real {
+    var sumDiff = 0.0;
+    for (i in KPIforBlockchain!BlockFeature.allInstances.first.blockTimestamp) {
+        sumDiff = sumDiff + (i - (i-1));
+    }
+    var blockCount = self.blocks.blockCount;
+    var result = 0.0;
+    if (blockCount > 0) {
+        result = sumDiff / blockCount;
+        
+    }
+    "Block Processing Time is:".print();
+   	result.println();
+}
+operation ConfirmationRate computeConfirmationRate() : Real {
+	var confirm_Time = KPIforBlockchain!TransactionFeature.allInstances.first.confirmationTime;
+    var sumConfirmed = 0.0;
+    for (i in KPIforBlockchain!TransactionFeature.allInstances.first.confirmationTime) {
+    	if(i != 0){
+    		sumConfirmed = sumConfirmed + 1;
+    	}
+    }
+    var transactionCount = self.transactionset.totalTransactions;
+    var result = 0.0;
+    if (transactionCount > 0) {
+        result = sumConfirmed / transactionCount;
+    }
+    "Confirmation Rate is:".print();
+    result.println();
+}
+operation AverageConfirmationTime computeAverageConfirmationTime() : Integer {
+	var confirm_Time = KPIforBlockchain!TransactionFeature.allInstances.first.confirmationTime;
+    var sumConfirmT = 0.0;
+    var noConfirm = 0.0;
+    for (i in KPIforBlockchain!TransactionFeature.allInstances.first.confirmationTime) {
+    	if(i != 0){
+    		sumConfirmT = sumConfirmT + i;
+    		noConfirm = noConfirm + 1;
+    	}
+    }
+    var result = 0.0;
+    if (noConfirm > 0) {
+        result = sumConfirmT / noConfirm;
+    }
+    "Average Confirmation Time is:".print();
+  	result.println();
+}
+//---------------------------Cost---------------------------
+operation MaintenanceCost computeMaintenanceCost() : Real {
+    var softwareCost = self.external.softwareCost;
+    var hardwareCost = self.external.hardwareCost;
+    var result = 0.0;
+   	if (softwareCost.isDefined() and hardwareCost.isDefined()) {
+   		result = softwareCost +  hardwareCost;
+   	}
+    "Maintenance Cost is:".print();
+	result.println();
+	return result;
+}
+operation EnergyEfficiency computeEnergyEfficiency() : Real {
+    var processedTransactionCount = self.transactionset.totalTransactions;
+    var energyConsumed = self.blocks.energyConsumed;
+    var result = 0.0;
+    if (energyConsumed > 0) {
+        result = processedTransactionCount / energyConsumed;
+    }
+    "Energy Efficiency is:".print();
+	result.println();
+}
+operation EnergyCost computeEnergyCost() : Real {
+    var energyPrice = self.external.energyPrice;
+    var energyConsumed = self.blocks.energyConsumed;
+    var result = 0.0;
+    if (energyConsumed > 0) {
+        result = energyConsumed * energyPrice;
+    }
+    "Energy Cost is:".print();
+	result.println();
+}
+operation TransactionCost computeTransactionCost() : Real {
+    var transactionFee = self.application.gasUsed;
+    var totalTransaction = self.transactionset.totalTransactions;
+    var result = 0.0;
+    if (totalTransaction > 0) {
+        result = transactionFee / totalTransaction;
+    }
+    "Transaction Cost is:".print();
+	result.println();
+	return result;
+}
+operation OperationalCost computeOperationalCost() : Real {
+	var transactionFee = self.application.gasUsed;
+    var totalTransaction = self.transactionset.totalTransactions;
+    var TransactionCost = transactionFee / totalTransaction;
+    var softwareCost = self.external.softwareCost;
+    var hardwareCost = self.external.hardwareCost;
+    var MaintenanceCost = softwareCost +  hardwareCost;
+    var result = TransactionCost + MaintenanceCost;
+    "Operational Cost is:".print();
+	result.println();
+}
+operation MiningReward computeMiningReward() : Real {
+	var bDifficulty = self.blocks.blockDifficulty;
+    var bReward = self.blocks.blockReward;
+    var sum = 0.0;
+    var i = 0;
+	for (e in bDifficulty){
+		sum = sum +  (bDifficulty[i] * bReward[i]);
+		i = i + 1;
+	}
+	var average = 0.0;
+	var count = bDifficulty.size();
+	if (count > 0) {
+    	average = sum  / count;
+	}
+    "Mining Reward  is:".print();
+	average.println();
+}
+operation StorageCost computeStorageCost() : Real {
+    var storagePrice = self.external.storagePrice.asReal();
+    var storageUsed = self.network.storageUsed.asReal();
+    var result = 0.0;
+    if (storageUsed > 0) {
+        result = storageUsed * storagePrice;
+    }
+    "Storage Cost is:".print();
+	result.println();
+}
+//---------------------------Scalability---------------------------
+operation NetworkScalability computeNetworkScalability() : Real {
+	var min_time = KPIforBlockchain!TransactionFeature.allInstances.first.submissionTime.min();
+	var max_time = KPIforBlockchain!TransactionFeature.allInstances.first.submissionTime.max();
+	var total_time = max_time-min_time;
+	var tps = 0.0;
+	if (total_time > 0) {
+        tps = self.transactionset.totalTransactions / total_time;
+    }
+    var netBandwidth = self.network.networkBandwidth;
+    var result = tps / netBandwidth;
+    "Network Scalability is:".print();
+	result.println();
+}
+operation NodeScalability computeNodeScalability() : Real {
+    var min_time = KPIforBlockchain!TransactionFeature.allInstances.first.submissionTime.min();
+    var max_time = KPIforBlockchain!TransactionFeature.allInstances.first.submissionTime.max();
+    var total_time = max_time - min_time;
+    var tps = 0.0;
+    if (total_time > 0) {
+        tps = self.transactionset.totalTransactions / total_time;
+    }
+    var nodeCount = self.network.nodeCount.asReal();
+    var result = 0.0;
+    if (nodeCount > 0) {
+        result = tps / nodeCount;
+    }
+    "Node Scalability is:".print();
+    result.println();
+    return result;
+}
+operation TransactionProcessingCapacity computeTransactionProcessingCapacity() : Real {
+    var blockSize = self.blocks.blockSize;
+    var transactionSize = self.transactions.transactionSize;
+    var blockTimestamp = self.blocks.blockTimestamp;
+    var result = 0.0;
+    var maxBlockSize = blockSize[0];
+    for (b in blockSize){
+    	if(b > maxBlockSize){
+    		maxBlockSize = b;}
+    }
+    var avgTransactionSize = transactionSize.sum() / transactionSize.size();
+    var blockTime = blockTimestamp.sum() / blockTimestamp.size();
+    if (avgTransactionSize > 0 and blockTime > 0) {
+        result = (maxBlockSize / avgTransactionSize) / blockTime;
+    }
+    "Transaction Processing Capacity is:".print();
+    result.println();
+    return result;
+}
+//-------------------------Decentralization------------------------
+operation NodeDistribution computeNodeDistribution() : Real {
+    var regNodeCount  = self.network.regionalNodeCount.asReal();
+    var totalNode  = self.network.nodeCount.asReal();
+    var result = 0.0;
+    if (totalNode > 0) {
+        result = regNodeCount / totalNode;
+    }
+    "Node Distribution  is:".print();
+	result.println();
+}
+operation GeographicDiversity computeGeographicDiversity() : Real {
+    var regNodeCount = self.network.regionalNodeCount.asReal();
+    var geoLocs = self.network.geographicLocations.asReal();
+    var totalNode = self.network.nodeCount.asReal();
+    var result = 0.0;
+    if (totalNode > 0) {
+        result = geoLocs / totalNode;
+    }
+    "Geographic Diversity is:".print();
+	result.println();
+}
+//---------------------------Security---------------------------
+operation AttackResistance computeAttackResistance() : Real {
+    var hardwareCost = self.external.hardwareCost;
+    var totalHash = self.consensus.totalHash;
+    var result = hardwareCost * totalHash;
+    "Resistance to 51 percent Attack is:".print();
+	result.println();
+}
+operation OrphanBlockRate computeOrphanBlockRate() : Integer {
+	var blockCount = self.blocks.blockCount.asReal();
+	var orphanRate = 0.0;
+	if (blockCount > 0) {
+        orphanRate = self.blocks.orphanBlockCount.asReal() / blockCount;
+    }
+	"Orphan Block Rate is:".print();
+	orphanRate.println();
+}
+operation StaleBlockRate computeStaleBlockRate() : Integer {
+	var blockCount = self.blocks.blockCount.asReal();
+	var staleRate = 0.0;
+    if (blockCount > 0) {
+        staleRate = self.blocks.staleBlockCount.asReal() / blockCount;
+    }
+	"Stale Block Rate is:".print();
+	staleRate.println();
+}
+operation ConsensusFailureRate computeConsensusFailureRate() : Real {
+	var failureRate = 0.0;
+    var totalRounds = self.consensus.totalRounds.asReal();
+    if (totalRounds > 0) {
+        failureRate = self.consensus.failedRounds.asReal() / totalRounds;
+    }
+	"Consensus Failure Rate is:".print();
+	failureRate.println();
+}
+operation CryptographicStrength computeCryptographicStrength() : Integer {
+    var calg = self.network.cryptographyAlgorithm.name;
+    var result;
+    var score = 0;
+    if (calg == "AES") {
+        result = "This blockchain is using " + calg + " algorithm for encryption.";
+        score = 4;
+    }
+    else if (calg == "DES") {
+        result = "This blockchain is using " + calg + " algorithm for encryption.";
+        score = 3;
+    }
+    else if (calg == "RSA") {
+        result = "This blockchain is using " + calg + " algorithm for encryption.";
+        score = 2;
+    }
+    else if (calg == "SHA256" or calg == "SHA3") {
+        result = "This blockchain is using " + calg + " algorithm for encryption.";
+        score = 5;
+    }
+    else {
+        result = "This blockchain is using " + calg + " algorithm for encryption.";
+        score = "Unknown";
+    }
+    "Cryptographic Algorithm is:".print();
+    result.println();
+    "Cryptographic Score is:".print();
+    score.println();
+}
+operation HashRate computeHashRate() : Real {
+	var hashs = self.consensus.totalHash;
+    var time = self.consensus.totalTime;
+    var hashRate = 0.0;
+    if (time > 0) {
+        hashRate = hashs / time;
+    }
+    ("Hash Rate is: " + hashRate + " (hashes per second)").println();
+    return hashRate;
+}
+operation FaultTolerance computeFaultTolerance (): Real{
+	var maxfaulty = self.network.maxFaultyNodes.asReal();
+    var totalNodes = self.network.nodeCount.asReal();
+    var result = 0.0;
+    if (totalNodes > 0) {
+        result = maxfaulty / totalNodes;
+    }
+    "Fault Tolerance is:".print();
+    result.println();
+}
+//---------------------------Other---------------------------
+operation NVTRatio computeNVTRatio() : Real {
+    var mCap = self.external.marketCap;
+    var txVolume = self.transactionset.totalVolume;
+    var result = 0.0;
+    if (txVolume > 0) {
+        result = mCap / txVolume;
+        "NVT Ratio is:".print();
+        result.println();
+    }
+    else {
+        "NVT Ratio is not valid.".print();
+    }
+}
+operation ActiveAddressCount computeActiveAddressCount() : Real {
+	var activeUsers = self.network.activeConnections;
+    var totalUsers = self.network.verifiedConnections;
+    var result = 0.0;
+    if (totalUsers > 0) {
+        result = activeUsers / totalUsers;
+    }
+    "Active Address Count is:".print();
+    result.println();
+}
+operation PermissionLevel computePermissionLevel() : Integer {
+	var constype = self.consensus.consensusType.name;
+    var level = 0;
+    if (constype = "POS" or constype = "POW") {
+        "Permission Level is Open participation".println();
+        level = 1;
+    }
+    else if (constype = "DPOS" or constype = "PBFT") {
+        "Permission Level is Restricted access".println();
+        level = 2;
+    }
+    else {
+        "Unknown Permission Level type.".println();
+        level = 0;
+    }
+    "Permission level score is:".print();
+    level.println();
+}
+operation NetworkAvailability computeNetworkAvailability() : Real {
+    var downtime = self.network.downTime.asReal();
+    var totalTime = self.network.totalTimeObserved.asReal();
+    var result = 0.0;
+    if (totalTime > 0) {
+        result = (totalTime - downtime) / totalTime;
+    }
+    "Network Uptime is:".print();
+    result.println();
+    return result;
+}
